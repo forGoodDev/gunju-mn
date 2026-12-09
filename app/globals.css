@@ -1,41 +1,41 @@
 :root,
 [data-theme="day"] {
-  --bg: #f6ecee;
-  --bg-elevated: #efe0e4;
-  --surface: #f9f0f2;
-  --surface-strong: #f2e2e6;
-  --ink: #24131c;
-  --ink-muted: #664956;
-  --accent: #b8295b;
-  --accent-bright: #d94174;
-  --accent-soft: rgba(184, 41, 91, 0.12);
-  --gold: #b87748;
-  --border: rgba(36, 19, 28, 0.12);
-  --border-strong: rgba(184, 41, 91, 0.3);
-  --glass: rgba(249, 240, 242, 0.78);
-  --shadow: 0 22px 54px -26px rgba(72, 20, 44, 0.28);
-  --glow-1: rgba(217, 65, 116, 0.22);
-  --glow-2: rgba(201, 138, 91, 0.22);
+  --bg: #ead0d9;
+  --bg-elevated: #e1becb;
+  --surface: #f2dce4;
+  --surface-strong: #e8c9d4;
+  --ink: #220b16;
+  --ink-muted: #5a3446;
+  --accent: #c2185b;
+  --accent-bright: #e91e63;
+  --accent-soft: rgba(194, 24, 91, 0.14);
+  --gold: #c9864c;
+  --border: rgba(34, 11, 22, 0.14);
+  --border-strong: rgba(194, 24, 91, 0.36);
+  --glass: rgba(34, 11, 22, 0.86);
+  --shadow: 0 24px 56px -22px rgba(48, 10, 28, 0.38);
+  --glow-1: rgba(233, 30, 99, 0.34);
+  --glow-2: rgba(201, 134, 76, 0.3);
   color-scheme: light;
 }
 
 [data-theme="night"] {
-  --bg: #130b13;
-  --bg-elevated: #1c111d;
-  --surface: #221523;
-  --surface-strong: #2d1c2e;
-  --ink: #f8ebf0;
-  --ink-muted: #c8aebc;
-  --accent: #f06292;
-  --accent-bright: #ff80ab;
-  --accent-soft: rgba(240, 98, 146, 0.16);
-  --gold: #e5aa7a;
-  --border: rgba(248, 235, 240, 0.12);
-  --border-strong: rgba(240, 98, 146, 0.38);
-  --glass: rgba(28, 17, 29, 0.8);
-  --shadow: 0 26px 64px -24px rgba(0, 0, 0, 0.65);
-  --glow-1: rgba(240, 98, 146, 0.26);
-  --glow-2: rgba(229, 170, 122, 0.18);
+  --bg: #11060e;
+  --bg-elevated: #1b0a17;
+  --surface: #240f1f;
+  --surface-strong: #31152a;
+  --ink: #fcebf2;
+  --ink-muted: #d4b0c2;
+  --accent: #ff3d7f;
+  --accent-bright: #ff6fa3;
+  --accent-soft: rgba(255, 61, 127, 0.18);
+  --gold: #f2b880;
+  --border: rgba(252, 235, 242, 0.14);
+  --border-strong: rgba(255, 61, 127, 0.45);
+  --glass: rgba(17, 6, 14, 0.88);
+  --shadow: 0 28px 68px -20px rgba(0, 0, 0, 0.78);
+  --glow-1: rgba(255, 61, 127, 0.32);
+  --glow-2: rgba(242, 184, 128, 0.24);
   color-scheme: dark;
 }
 
@@ -68,7 +68,54 @@ select {
   color: inherit;
 }
 
-/* Ambient animated aurora backdrop */
+/* Desktop vs Mobile visibility */
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .desktop-nav {
+    display: none;
+  }
+}
+
+/* Horizontal swipe rail on mobile */
+.swipe-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .swipe-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding-bottom: 0.75rem;
+  }
+  .swipe-rail > * {
+    flex: 0 0 76vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+  }
+}
+
+/* Luxury Hero Banner (always rich, never washed-out white) */
+.hero-banner {
+  background: radial-gradient(circle at 82% 20%, rgba(255, 61, 127, 0.42), transparent 48%),
+    radial-gradient(circle at 14% 85%, rgba(242, 184, 128, 0.28), transparent 46%),
+    linear-gradient(145deg, #1b0613 0%, #3d0d27 52%, #240819 100%);
+  color: #fff3f8;
+  border-bottom: 1px solid rgba(255, 111, 163, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated sparkles & aurora */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -80,43 +127,39 @@ select {
 .ambient-orb {
   position: absolute;
   border-radius: 999px;
-  filter: blur(80px);
-  opacity: 0.7;
-  animation: orbFloat 16s ease-in-out infinite alternate;
+  filter: blur(78px);
+  opacity: 0.75;
+  animation: orbFloat 14s ease-in-out infinite alternate;
 }
 
 .ambient-orb.orb-1 {
-  width: 520px;
-  height: 520px;
-  top: -140px;
+  width: 460px;
+  height: 460px;
+  top: -120px;
   right: -120px;
   background: var(--glow-1);
 }
 
 .ambient-orb.orb-2 {
-  width: 460px;
-  height: 460px;
-  bottom: 10%;
-  left: -140px;
+  width: 400px;
+  height: 400px;
+  bottom: 8%;
+  left: -120px;
   background: var(--glow-2);
-  animation-delay: -6s;
+  animation-delay: -5s;
 }
 
 @keyframes orbFloat {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(32px, 44px, 0) scale(1.12); }
+  100% { transform: translate3d(28px, 38px, 0) scale(1.14); }
 }
 
 /* Marquee */
 .marquee-track {
   display: flex;
   width: max-content;
-  gap: 2.5rem;
-  animation: marquee 28s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
+  gap: 2.2rem;
+  animation: marquee 24s linear infinite;
 }
 
 @keyframes marquee {
@@ -124,9 +167,9 @@ select {
   100% { transform: translateX(-50%); }
 }
 
-/* 3D Hero Stage */
+/* 3D Hero Stage — alive on BOTH mobile (auto-3D breathe) and desktop (pointer tilt) */
 .hero-stage-wrap {
-  perspective: 1100px;
+  perspective: 1000px;
 }
 
 .hero-stage {
@@ -135,8 +178,19 @@ select {
   will-change: transform;
 }
 
+@media (max-width: 768px) {
+  .hero-stage {
+    animation: mobileStage3D 6.5s ease-in-out infinite;
+  }
+}
+
+@keyframes mobileStage3D {
+  0%, 100% { transform: rotateX(2deg) rotateY(-4deg) translateY(0px); }
+  50% { transform: rotateX(-2deg) rotateY(4deg) translateY(-6px); }
+}
+
 .hero-ring {
-  animation: spinSlow 24s linear infinite;
+  animation: spinSlow 20s linear infinite;
 }
 
 @keyframes spinSlow {
@@ -145,25 +199,34 @@ select {
 }
 
 .float-slow {
-  animation: floatY 5.5s ease-in-out infinite;
+  animation: floatY 4.5s ease-in-out infinite;
 }
 
 .float-delayed {
-  animation: floatY 6.5s ease-in-out infinite;
-  animation-delay: -2.5s;
+  animation: floatY 5.5s ease-in-out infinite;
+  animation-delay: -2s;
 }
 
 @keyframes floatY {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 61, 127, 0.48); }
+  50% { box-shadow: 0 0 28px 6px rgba(255, 61, 127, 0.32); }
 }
 
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(24px) scale(0.985);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -171,44 +234,29 @@ select {
   transform: translateY(0) scale(1);
 }
 
-/* Card hover sheen */
+/* Card hover & tap feedback */
 .product-card {
   position: relative;
   overflow: hidden;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.25s ease,
-    box-shadow 0.32s ease;
+    box-shadow 0.28s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   border-color: var(--border-strong);
   box-shadow: var(--shadow);
 }
 
-.product-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.14) 48%,
-    transparent 76%
-  );
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
+.product-card:active {
+  transform: scale(0.98);
 }
 
-.product-card:hover::after {
-  transform: translateX(120%);
-}
-
-/* Shimmer CTA */
+/* Buttons */
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
-  color: #fff6f9;
+  background: linear-gradient(135deg, #d81b60, #ff4d8d);
+  color: #fff6fa;
   border: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
@@ -216,8 +264,12 @@ select {
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -10px var(--accent);
+  box-shadow: 0 14px 32px -8px rgba(255, 61, 127, 0.55);
   filter: brightness(1.06);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 .btn-ghost {
@@ -240,8 +292,10 @@ select {
   .ambient-orb,
   .marquee-track,
   .hero-ring,
+  .hero-stage,
   .float-slow,
-  .float-delayed {
+  .float-delayed,
+  .pulse-glow {
     animation: none !important;
   }
   .reveal {
@@ -250,8 +304,6 @@ select {
     transition: none !important;
   }
   .product-card,
-  .product-card::after,
-  .hero-stage,
   .btn-primary,
   .btn-ghost {
     transition: none !important;

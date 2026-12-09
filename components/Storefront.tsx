@@ -242,75 +242,76 @@ export default function Storefront() {
           zIndex: 40,
           backdropFilter: "blur(18px)",
           background: "var(--glass)",
-          borderBottom: "1px solid var(--border)",
+          color: "#fff3f8",
+          borderBottom: "1px solid rgba(255, 111, 163, 0.25)",
         }}
       >
         <div
           style={{
             maxWidth: 1280,
             margin: "0 auto",
-            padding: "0.85rem 1.25rem",
+            padding: "0.75rem 1rem",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: "1rem",
+            gap: "0.75rem",
           }}
         >
-          <a href="#top" style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
+          <a href="#top" style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
             <img
               src={STORE.logo}
               alt={STORE.name}
-              width={40}
-              height={40}
+              width={38}
+              height={38}
               style={{
-                borderRadius: "12px",
+                borderRadius: "11px",
                 objectFit: "cover",
-                border: "1px solid var(--border-strong)",
+                border: "1px solid rgba(255, 111, 163, 0.45)",
               }}
             />
             <div>
-              <div style={{ fontWeight: 700, letterSpacing: "0.08em", fontSize: "1.02rem" }}>
+              <div style={{ fontWeight: 700, letterSpacing: "0.08em", fontSize: "1rem" }}>
                 {STORE.shortName}
               </div>
-              <div style={{ fontSize: "0.72rem", color: "var(--ink-muted)" }}>
-                Beauty Online Shop
+              <div style={{ fontSize: "0.7rem", color: "#e8bfd0" }}>
+                Flagship Beauty Store
               </div>
             </div>
           </a>
 
           <nav
             aria-label="Үндсэн цэс"
+            className="desktop-nav"
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "1.25rem",
-              fontSize: "0.9rem",
+              fontSize: "0.88rem",
               fontWeight: 500,
-              flexWrap: "wrap",
             }}
           >
+            <a href="#why-upgrade">Давуу тал</a>
             <a href="#deals">Хямдрал ({saleProducts.length})</a>
             <a href="#catalog">Каталог</a>
-            <a href="#delivery">Хүргэлт</a>
             <a href="#branches">11 Салбар</a>
           </nav>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <button
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "day" ? "Шөнийн горим руу шилжих" : "Өдрийн горим руу шилжих"}
-              className="btn-ghost"
               style={{
-                padding: "0.55rem 0.75rem",
+                padding: "0.5rem 0.7rem",
                 borderRadius: "999px",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.4rem",
-                fontSize: "0.82rem",
+                gap: "0.35rem",
+                fontSize: "0.8rem",
+                background: "rgba(255, 255, 255, 0.1)",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                color: "#fff3f8",
+                cursor: "pointer",
               }}
             >
-              {theme === "day" ? <Moon size={16} /> : <Sun size={16} />}
+              {theme === "day" ? <Moon size={15} /> : <Sun size={15} />}
               <span>{theme === "day" ? "Шөнө" : "Өдөр"}</span>
             </button>
 
@@ -319,24 +320,24 @@ export default function Storefront() {
               onClick={() => setCartOpen(true)}
               className="btn-primary"
               style={{
-                padding: "0.55rem 1rem",
+                padding: "0.5rem 0.9rem",
                 borderRadius: "999px",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.5rem",
-                fontSize: "0.86rem",
+                gap: "0.45rem",
+                fontSize: "0.84rem",
                 fontWeight: 600,
               }}
             >
-              <ShoppingBag size={16} />
+              <ShoppingBag size={15} />
               <span>Сагс</span>
               {totalItems > 0 && (
                 <span
                   style={{
-                    background: "rgba(255,255,255,0.22)",
-                    padding: "0.08rem 0.48rem",
+                    background: "rgba(255,255,255,0.25)",
+                    padding: "0.06rem 0.44rem",
                     borderRadius: "999px",
-                    fontSize: "0.78rem",
+                    fontSize: "0.76rem",
                   }}
                 >
                   {totalItems}
@@ -348,333 +349,337 @@ export default function Storefront() {
       </header>
 
       <main id="top" style={{ position: "relative", zIndex: 1 }}>
-        {/* Hero Section with Interactive 3D Stage */}
-        <section
-          style={{
-            maxWidth: 1280,
-            margin: "0 auto",
-            padding: "3.2rem 1.25rem 2.8rem",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
-            gap: "2.5rem",
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.45rem",
-                padding: "0.4rem 0.9rem",
-                borderRadius: "999px",
-                background: "var(--accent-soft)",
-                border: "1px solid var(--border-strong)",
-                color: "var(--accent)",
-                fontSize: "0.82rem",
-                fontWeight: 600,
-                marginBottom: "1.2rem",
-              }}
-            >
-              <Sparkles size={15} />
-              <span>Солонгос гоо сайхны албан ёсны дэлгүүр</span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(2.2rem, 4.5vw, 3.85rem)",
-                lineHeight: 1.08,
-                letterSpacing: "-0.025em",
-                margin: "0 0 1.1rem",
-                fontWeight: 700,
-              }}
-            >
-              Гэрэлтсэн арьс,{" "}
-              <span
-                style={{
-                  background: "linear-gradient(120deg, var(--accent), var(--gold))",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                }}
-              >
-                Гүнжү
-              </span>{" "}
-              гоо сайхны ертөнц
-            </h1>
-
-            <p
-              style={{
-                fontSize: "1.05rem",
-                lineHeight: 1.65,
-                color: "var(--ink-muted)",
-                maxWidth: 520,
-                margin: "0 0 1.8rem",
-              }}
-            >
-              Арьс арчилгаа, нүүр будалт, маск, үс ба бие арчилгааны{" "}
-              <strong style={{ color: "var(--ink)" }}>{catalog.products.length} бүтээгдэхүүн</strong>{" "}
-              болон <strong style={{ color: "var(--ink)" }}>{saleProducts.length} онцгой хямдрал</strong>.
-              Улаанбаатар болон орон нутгийн 11 салбараас эсвэл 24–72 цагийн хүргэлтээр захиалаарай.
-            </p>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", marginBottom: "2rem" }}>
-              <a
-                href="#catalog"
-                className="btn-primary"
-                style={{
-                  padding: "0.9rem 1.6rem",
-                  borderRadius: "999px",
-                  fontWeight: 600,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                }}
-              >
-                <span>Каталог үзэх</span>
-                <ArrowRight size={17} />
-              </a>
-              <a
-                href="#deals"
-                className="btn-ghost"
-                style={{
-                  padding: "0.9rem 1.5rem",
-                  borderRadius: "999px",
-                  fontWeight: 600,
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                }}
-              >
-                <Tag size={16} />
-                <span>Хямдралтай бараа</span>
-              </a>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
-                gap: "0.75rem",
-                maxWidth: 460,
-              }}
-            >
-              {[
-                { label: "Бүтээгдэхүүн", value: `${catalog.products.length}+` },
-                { label: "Салбар дэлгүүр", value: "11" },
-                { label: "Онцгой хямдрал", value: `${saleProducts.length}` },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  style={{
-                    background: "var(--surface)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "16px",
-                    padding: "0.85rem 0.9rem",
-                  }}
-                >
-                  <div style={{ fontSize: "1.35rem", fontWeight: 700, color: "var(--accent)" }}>
-                    {stat.value}
-                  </div>
-                  <div style={{ fontSize: "0.78rem", color: "var(--ink-muted)" }}>{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Interactive 3D Product Showcase Stage */}
-          {heroProduct && (
-            <div
-              ref={stageRef}
-              onMouseMove={handleStageMove}
-              onMouseLeave={resetStage}
-              className="hero-stage-wrap"
-              style={{ position: "relative", padding: "1rem 0" }}
-            >
+        {/* Bold Luxury Hero Banner (Mobile-First, Zero Washed-Out White) */}
+        <section className="hero-banner">
+          <div
+            style={{
+              maxWidth: 1280,
+              margin: "0 auto",
+              padding: "2.4rem 1.15rem 2.8rem",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+              gap: "2rem",
+              alignItems: "center",
+            }}
+          >
+            <div>
               <div
-                className="hero-stage"
                 style={{
-                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  background: "var(--surface)",
-                  border: "1px solid var(--border-strong)",
-                  borderRadius: "28px",
-                  padding: "1.6rem",
-                  boxShadow: "var(--shadow)",
-                  position: "relative",
-                  overflow: "hidden",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.45rem",
+                  padding: "0.38rem 0.85rem",
+                  borderRadius: "999px",
+                  background: "rgba(255, 61, 127, 0.22)",
+                  border: "1px solid rgba(255, 111, 163, 0.45)",
+                  color: "#ffd0e2",
+                  fontSize: "0.78rem",
+                  fontWeight: 600,
+                  marginBottom: "1rem",
                 }}
               >
-                {/* Decorative orbital ring */}
-                <div
-                  className="hero-ring"
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    width: 340,
-                    height: 340,
-                    borderRadius: "999px",
-                    border: "1px dashed var(--border-strong)",
-                    top: "50%",
-                    left: "50%",
-                    marginTop: -170,
-                    marginLeft: -170,
-                    pointerEvents: "none",
-                  }}
-                />
+                <Sparkles size={14} />
+                <span>Gunju Beauty · Шинэ үеийн онлайн дэлгүүр</span>
+              </div>
 
-                {/* Top floating pills */}
-                <div
+              <h1
+                style={{
+                  fontSize: "clamp(2rem, 5.2vw, 3.65rem)",
+                  lineHeight: 1.08,
+                  letterSpacing: "-0.025em",
+                  margin: "0 0 1rem",
+                  fontWeight: 700,
+                  color: "#fff5f9",
+                }}
+              >
+                Хуучин загвараас{" "}
+                <span
                   style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    position: "relative",
-                    zIndex: 2,
-                    marginBottom: "0.8rem",
+                    background: "linear-gradient(120deg, #ff6fa3, #f5c38e)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
                   }}
                 >
-                  <span
-                    className="float-slow"
+                  борлуулалт өсгөх
+                </span>{" "}
+                люкс дэлгүүр рүү
+              </h1>
+
+              <p
+                style={{
+                  fontSize: "0.98rem",
+                  lineHeight: 1.65,
+                  color: "#e8bfd0",
+                  maxWidth: 520,
+                  margin: "0 0 1.5rem",
+                }}
+              >
+                Гар утсаар ороход шууд анхаарал татах 3D үзүүлэн, 1 товшилтоор сагслах хурд,
+                QPay + И-Баримт + 11 салбарын нэгдсэн систем. <strong style={{ color: "#fff" }}>Gunju</strong>-ийн{" "}
+                <strong style={{ color: "#fff" }}>{catalog.products.length} бүтээгдэхүүнийг</strong> илүү өндөр
+                хөрвүүлэлттэй борлуулах шинэ туршлага.
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginBottom: "1.6rem" }}>
+                <a
+                  href="#why-upgrade"
+                  className="btn-primary pulse-glow"
+                  style={{
+                    padding: "0.85rem 1.45rem",
+                    borderRadius: "999px",
+                    fontWeight: 700,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.45rem",
+                    fontSize: "0.92rem",
+                  }}
+                >
+                  <span>Яагаад илүү вэ?</span>
+                  <ArrowRight size={16} />
+                </a>
+                <a
+                  href="#catalog"
+                  style={{
+                    padding: "0.85rem 1.35rem",
+                    borderRadius: "999px",
+                    fontWeight: 600,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "0.45rem",
+                    fontSize: "0.92rem",
+                    background: "rgba(255, 255, 255, 0.1)",
+                    border: "1px solid rgba(255, 255, 255, 0.24)",
+                    color: "#fff5f9",
+                  }}
+                >
+                  <Tag size={15} />
+                  <span>Каталог турших</span>
+                </a>
+              </div>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                  gap: "0.65rem",
+                  maxWidth: 440,
+                }}
+              >
+                {[
+                  { label: "Бүтээгдэхүүн", value: `${catalog.products.length}+` },
+                  { label: "Салбар дэлгүүр", value: "11" },
+                  { label: "Онцгой хямдрал", value: `${saleProducts.length}` },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
                     style={{
-                      background: "var(--accent)",
-                      color: "#fff7fa",
-                      padding: "0.35rem 0.85rem",
-                      borderRadius: "999px",
-                      fontSize: "0.78rem",
-                      fontWeight: 700,
+                      background: "rgba(255, 255, 255, 0.08)",
+                      border: "1px solid rgba(255, 111, 163, 0.28)",
+                      borderRadius: "14px",
+                      padding: "0.75rem 0.8rem",
                     }}
                   >
-                    ★ Шилдэг борлуулалт
-                  </span>
-                  {heroDiscount && (
+                    <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#ff85b3" }}>
+                      {stat.value}
+                    </div>
+                    <div style={{ fontSize: "0.74rem", color: "#e8bfd0" }}>{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive 3D Product Showcase Stage (Auto-3D on Mobile + Pointer Tilt on Desktop) */}
+            {heroProduct && (
+              <div
+                ref={stageRef}
+                onMouseMove={handleStageMove}
+                onMouseLeave={resetStage}
+                className="hero-stage-wrap"
+                style={{ position: "relative", padding: "0.5rem 0" }}
+              >
+                <div
+                  className="hero-stage"
+                  style={{
+                    transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                    background: "rgba(38, 12, 28, 0.84)",
+                    border: "1px solid rgba(255, 111, 163, 0.42)",
+                    borderRadius: "26px",
+                    padding: "1.35rem",
+                    boxShadow: "0 28px 64px -18px rgba(0, 0, 0, 0.65)",
+                    position: "relative",
+                    overflow: "hidden",
+                    color: "#fff5f9",
+                  }}
+                >
+                  {/* Decorative orbital ring */}
+                  <div
+                    className="hero-ring"
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      width: 310,
+                      height: 310,
+                      borderRadius: "999px",
+                      border: "1px dashed rgba(255, 111, 163, 0.35)",
+                      top: "50%",
+                      left: "50%",
+                      marginTop: -155,
+                      marginLeft: -155,
+                      pointerEvents: "none",
+                    }}
+                  />
+
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      position: "relative",
+                      zIndex: 2,
+                      marginBottom: "0.65rem",
+                    }}
+                  >
                     <span
-                      className="float-delayed"
+                      className="float-slow"
                       style={{
-                        background: "var(--bg-elevated)",
-                        border: "1px solid var(--border-strong)",
-                        color: "var(--accent)",
-                        padding: "0.35rem 0.8rem",
+                        background: "linear-gradient(135deg, #d81b60, #ff4d8d)",
+                        color: "#fff7fa",
+                        padding: "0.32rem 0.8rem",
                         borderRadius: "999px",
-                        fontSize: "0.82rem",
+                        fontSize: "0.76rem",
                         fontWeight: 700,
                       }}
                     >
-                      -{heroDiscount}%
+                      ★ Шилдэг борлуулалт
                     </span>
-                  )}
-                </div>
-
-                {/* Product image */}
-                <div
-                  onClick={() => openModal(heroProduct)}
-                  style={{
-                    position: "relative",
-                    zIndex: 2,
-                    aspectRatio: "4 / 3",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    cursor: "pointer",
-                    marginBottom: "1rem",
-                  }}
-                >
-                  <img
-                    src={heroProduct.images[0]}
-                    alt={heroProduct.name}
-                    style={{
-                      maxHeight: "100%",
-                      maxWidth: "100%",
-                      objectFit: "contain",
-                      borderRadius: "18px",
-                      filter: "drop-shadow(0 18px 24px rgba(36, 19, 28, 0.2))",
-                    }}
-                  />
-                </div>
-
-                {/* Product info + CTA */}
-                <div
-                  style={{
-                    position: "relative",
-                    zIndex: 2,
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-end",
-                    gap: "1rem",
-                    flexWrap: "wrap",
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: "0.78rem", color: "var(--ink-muted)", marginBottom: 4 }}>
-                      {categoryName(heroProduct.categories[0]) || "Gunju Bestseller"}
-                    </div>
-                    <div style={{ fontSize: "1.15rem", fontWeight: 700 }}>{heroProduct.name}</div>
-                    <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem", marginTop: 4 }}>
-                      <span style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--accent)" }}>
-                        {formatMnt(effectivePrice(heroProduct))}
+                    {heroDiscount && (
+                      <span
+                        className="float-delayed"
+                        style={{
+                          background: "rgba(245, 195, 142, 0.18)",
+                          border: "1px solid rgba(245, 195, 142, 0.5)",
+                          color: "#ffd9b3",
+                          padding: "0.32rem 0.75rem",
+                          borderRadius: "999px",
+                          fontSize: "0.8rem",
+                          fontWeight: 700,
+                        }}
+                      >
+                        -{heroDiscount}%
                       </span>
-                      {heroProduct.sale && heroProduct.price && (
-                        <span
-                          style={{
-                            fontSize: "0.88rem",
-                            color: "var(--ink-muted)",
-                            textDecoration: "line-through",
-                          }}
-                        >
-                          {formatMnt(heroProduct.price)}
-                        </span>
-                      )}
-                    </div>
+                    )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => addToCart(heroProduct)}
-                    className="btn-primary"
+                  <div
+                    onClick={() => openModal(heroProduct)}
                     style={{
-                      padding: "0.68rem 1.15rem",
-                      borderRadius: "999px",
-                      fontSize: "0.86rem",
-                      fontWeight: 600,
-                      display: "inline-flex",
+                      position: "relative",
+                      zIndex: 2,
+                      aspectRatio: "4 / 3",
+                      display: "flex",
                       alignItems: "center",
-                      gap: "0.4rem",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      marginBottom: "0.85rem",
                     }}
                   >
-                    <Plus size={16} />
-                    <span>Сагсанд</span>
-                  </button>
-                </div>
-
-                {/* Spotlight Switcher Dots */}
-                <div
-                  style={{
-                    display: "flex",
-                    gap: "0.5rem",
-                    marginTop: "1.2rem",
-                    position: "relative",
-                    zIndex: 2,
-                  }}
-                >
-                  {HERO_ITEMS.map((item, idx) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setHeroIdx(idx)}
-                      aria-label={`Онцлох бараа ${idx + 1}: ${item.name}`}
+                    <img
+                      src={heroProduct.images[0]}
+                      alt={heroProduct.name}
                       style={{
-                        flex: 1,
-                        height: 6,
-                        borderRadius: "999px",
-                        border: "none",
-                        cursor: "pointer",
-                        background: idx === heroIdx ? "var(--accent)" : "var(--border)",
-                        transition: "background-color 0.25s ease",
+                        maxHeight: "100%",
+                        maxWidth: "100%",
+                        objectFit: "contain",
+                        borderRadius: "16px",
+                        filter: "drop-shadow(0 18px 26px rgba(0, 0, 0, 0.45))",
                       }}
                     />
-                  ))}
+                  </div>
+
+                  <div
+                    style={{
+                      position: "relative",
+                      zIndex: 2,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-end",
+                      gap: "0.75rem",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontSize: "0.76rem", color: "#e8bfd0", marginBottom: 3 }}>
+                        {categoryName(heroProduct.categories[0]) || "Gunju Bestseller"}
+                      </div>
+                      <div style={{ fontSize: "1.08rem", fontWeight: 700 }}>{heroProduct.name}</div>
+                      <div style={{ display: "flex", alignItems: "baseline", gap: "0.55rem", marginTop: 3 }}>
+                        <span style={{ fontSize: "1.2rem", fontWeight: 700, color: "#ff85b3" }}>
+                          {formatMnt(effectivePrice(heroProduct))}
+                        </span>
+                        {heroProduct.sale && heroProduct.price && (
+                          <span
+                            style={{
+                              fontSize: "0.84rem",
+                              color: "#c99bb0",
+                              textDecoration: "line-through",
+                            }}
+                          >
+                            {formatMnt(heroProduct.price)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => addToCart(heroProduct)}
+                      className="btn-primary"
+                      style={{
+                        padding: "0.62rem 1.05rem",
+                        borderRadius: "999px",
+                        fontSize: "0.84rem",
+                        fontWeight: 600,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "0.35rem",
+                      }}
+                    >
+                      <Plus size={15} />
+                      <span>Сагсанд</span>
+                    </button>
+                  </div>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "0.45rem",
+                      marginTop: "1rem",
+                      position: "relative",
+                      zIndex: 2,
+                    }}
+                  >
+                    {HERO_ITEMS.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setHeroIdx(idx)}
+                        aria-label={`Онцлох бараа ${idx + 1}: ${item.name}`}
+                        style={{
+                          flex: 1,
+                          height: 6,
+                          borderRadius: "999px",
+                          border: "none",
+                          cursor: "pointer",
+                          background: idx === heroIdx ? "#ff6fa3" : "rgba(255,255,255,0.22)",
+                          transition: "background-color 0.25s ease",
+                        }}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </section>
 
         {/* Animated Marquee Strip */}
@@ -710,6 +715,126 @@ export default function Storefront() {
             ))}
           </div>
         </div>
+
+        {/* Why Upgrade — Conversion & Partnership Pitch Section */}
+        <section
+          id="why-upgrade"
+          className="reveal"
+          style={{ maxWidth: 1280, margin: "0 auto", padding: "3rem 1.15rem 1.5rem" }}
+        >
+          <div style={{ marginBottom: "1.4rem" }}>
+            <div style={{ fontSize: "0.8rem", color: "var(--accent)", fontWeight: 700, letterSpacing: "0.06em" }}>
+              ЯАГААД МАНАЙ ШИНЭ ПЛАТФОРМ ИЛҮҮ ВЭ?
+            </div>
+            <h2 style={{ margin: "0.3rem 0 0.45rem", fontSize: "clamp(1.5rem, 3vw, 2.2rem)" }}>
+              Энгийн загвар биш — борлуулалт өсгөх люкс систем
+            </h2>
+            <p style={{ margin: 0, color: "var(--ink-muted)", maxWidth: 660, fontSize: "0.95rem" }}>
+              Хэрэглэгчдийн 80%+ нь гар утсаар ордог тул хурд, анхны сэтгэгдэл, 1 товшилтоор захиалах
+              урсгалыг Gunju-ийн брэндэд тусгайлан бүтээв.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "0.9rem",
+            }}
+          >
+            {[
+              {
+                num: "01",
+                title: "Гар утсанд төгс эффект ба хурд",
+                desc: "3D хөдөлгөөнт үзүүлэн, хуруугаар гүйлгэх хямдралын тууз, шуурхай хайлт нь хэрэглэгчийг 3 секундэд татна.",
+              },
+              {
+                num: "02",
+                title: "QPay + И-Баримт автоматжуулалт",
+                desc: "Төлбөр төлөгдмөгц захиалга баталгаажиж, И-Баримт болон хүргэлтийн төлөв erxes 3.0 дээр нэгдсэнээр удирдагдана.",
+              },
+              {
+                num: "03",
+                title: "11 салбар + 5 хүргэлтийн бүс",
+                desc: "Улаанбаатар, Дархан, Эрдэнэт, Дорнодын салбар болон хүргэлтийн тарифыг хэрэглэгч шууд харж тооцоолно.",
+              },
+              {
+                num: "04",
+                title: "Хямдрал ба багцаар дундаж чек өсгөх",
+                desc: "55 хямдралтай бараа болон шилдэг борлуулалтыг нүүрэнд онцолж, давтан худалдан авалтыг нэмэгдүүлнэ.",
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="product-card"
+                style={{
+                  background: "var(--surface)",
+                  border: "1px solid var(--border-strong)",
+                  borderRadius: "20px",
+                  padding: "1.25rem",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: "0.78rem",
+                    fontWeight: 700,
+                    color: "var(--accent)",
+                    marginBottom: "0.45rem",
+                  }}
+                >
+                  ДАВУУ ТАЛ {item.num}
+                </div>
+                <div style={{ fontWeight: 700, fontSize: "1.02rem", marginBottom: "0.45rem" }}>
+                  {item.title}
+                </div>
+                <p style={{ margin: 0, fontSize: "0.86rem", lineHeight: 1.55, color: "var(--ink-muted)" }}>
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div
+            style={{
+              marginTop: "1.2rem",
+              background: "linear-gradient(135deg, #2b0a1c, #5c1236)",
+              color: "#fff5f9",
+              borderRadius: "22px",
+              padding: "1.4rem 1.5rem",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "1rem",
+              border: "1px solid rgba(255, 111, 163, 0.35)",
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: 700, fontSize: "1.12rem" }}>
+                Энэ шинэ вэбсайтыг Gunju-д шууд нэвтрүүлэхэд бэлэн үү?
+              </div>
+              <div style={{ fontSize: "0.86rem", color: "#e8bfd0", marginTop: 4 }}>
+                282 бүтээгдэхүүн бүрэн орсон · Домэйн, QPay, И-Баримт холбоод шууд ажиллана.
+              </div>
+            </div>
+            <a
+              href={STORE.phoneHref}
+              className="btn-primary pulse-glow"
+              style={{
+                padding: "0.8rem 1.4rem",
+                borderRadius: "999px",
+                fontWeight: 700,
+                fontSize: "0.9rem",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.45rem",
+              }}
+            >
+              <Phone size={16} />
+              <span>Хамтран ажиллах ({STORE.phone})</span>
+            </a>
+          </div>
+        </section>
 
         {/* Categories Strip */}
         <section
@@ -820,13 +945,7 @@ export default function Storefront() {
             </button>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))",
-              gap: "1rem",
-            }}
-          >
+          <div className="swipe-rail">
             {saleProducts.slice(0, 8).map((p) => {
               const pct = discountPercent(p);
               return (
